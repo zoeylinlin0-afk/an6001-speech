@@ -124,5 +124,9 @@ with gr.Blocks() as demo:
         outputs=[question, answer]
     )
 
-gr.close_all()
+if __name__ == "__main__":
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", "10000")),
+    )
 
